@@ -238,20 +238,67 @@
 .home--xmas .festiveFlake:nth-child(33) { left: 37%; width: 8px;  height: 8px;  animation-delay: -13.0s; animation-duration: 15s; }
 .home--xmas .festiveFlake:nth-child(34) { left: 58%; width: 9px;  height: 9px;  animation-delay: -5.9s;  animation-duration: 14s; }
 
-/* ---------- 角落圣诞树（内联 SVG） ---------- */
+/* ---------- 角落圣诞树 ---------- */
+
+/* 外层负责定位，树底压一层雪堆把树干埋住，避免看着悬空 */
+.home--xmas .festiveTreeWrap {
+  position: absolute;
+  right: 58px;
+  bottom: 34px;
+  z-index: 3;
+  display: block;
+  height: 214px;
+  pointer-events: none;
+  user-select: none;
+}
 
 .home--xmas .festiveTree {
-  position: absolute;
-  right: 44px;
-  bottom: 68px;
-  z-index: 3;
+  position: relative;
+  z-index: 1;
   display: block;
   width: auto;
   height: 214px;
   max-width: none;
-  pointer-events: none;
-  user-select: none;
-  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.42));
+}
+
+/* 树根的雪丘：实心白雪 + 底部接触阴影，盖住树干底，让树"插在雪里" */
+.home--xmas .festiveTreeBase {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  z-index: 2;
+  width: 112%;
+  height: 44px;
+  transform: translateX(-50%);
+  border-radius: 52% 48% 40% 60% / 68% 64% 36% 32%;
+  background: #ffffff;
+  box-shadow:
+    0 16px 24px rgba(3, 16, 28, 0.42),
+    inset 0 -7px 12px rgba(202, 221, 238, 0.8);
+}
+
+/* 两侧错落的小雪块，破掉单一椭圆的规整感 */
+.home--xmas .festiveTreeBase::before,
+.home--xmas .festiveTreeBase::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #f8fbff;
+}
+
+.home--xmas .festiveTreeBase::before {
+  left: -9%;
+  bottom: 5px;
+  width: 50%;
+  height: 28px;
+}
+
+.home--xmas .festiveTreeBase::after {
+  right: -8%;
+  bottom: 1px;
+  width: 44%;
+  height: 24px;
 }
 
 /* ---------- 下沿雪坡 ---------- */
@@ -348,16 +395,16 @@
 
 /* 中等屏（笔记本 1024–1200）：树保留但等比缩小，避免压到标题 */
 @media (max-width: 1200px) and (min-width: 901px) {
-  .home--xmas .festiveTree {
+  .home--xmas .festiveTreeWrap {
     right: 34px;
-    bottom: 40px;
+    bottom: 28px;
     transform: scale(0.82);
     transform-origin: bottom right;
   }
 }
 
 @media (max-width: 900px) {
-  .home--xmas .festiveTree {
+  .home--xmas .festiveTreeWrap {
     display: none;
   }
 }
