@@ -18,7 +18,7 @@ const RIBBON_SHORT: Record<string, string> = {
   ar: "عيد ميلاد مجيد",
 };
 
-const FLAKE_COUNT = 26;
+const FLAKE_COUNT = 34;
 
 export default function FestiveDecor({ locale = "en" }: { locale?: string }) {
   const full = RIBBON_FULL[locale] || RIBBON_FULL.en;
@@ -33,6 +33,9 @@ export default function FestiveDecor({ locale = "en" }: { locale?: string }) {
         <span className="festiveRibbonShort">{short}</span>
         <span className="festiveRibbonStar" />
       </div>
+
+      {/* 问候条下沿的积雪挂边（独立元素，绕开 ribbon 的 overflow 裁剪） */}
+      <div className="festiveRibbonSnow" />
 
       {/* 贺卡式金色内框 + 四角菱形 */}
       <div className="festiveFrame">
