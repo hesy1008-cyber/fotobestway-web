@@ -215,78 +215,20 @@
 .home--xmas .festiveFlake:nth-child(25) { left: 41%; width: 7px;  height: 7px;  animation-delay: -18.2s; animation-duration: 15s; }
 .home--xmas .festiveFlake:nth-child(26) { left: 96%; width: 6px;  height: 6px;  animation-delay: -6.6s;  animation-duration: 14s; }
 
-/* ---------- 角落圣诞树 ---------- */
+/* ---------- 角落圣诞树（内联 SVG） ---------- */
 
 .home--xmas .festiveTree {
   position: absolute;
   right: 44px;
-  bottom: 62px;
+  bottom: 58px;
   z-index: 3;
-  width: 132px;
-  height: 158px;
+  display: block;
+  width: auto;
+  height: 214px;
+  max-width: none;
   pointer-events: none;
-}
-
-.home--xmas .festiveTreeLayer {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-}
-
-.home--xmas .festiveTreeLayer--top {
-  top: 14px;
-  width: 62px;
-  height: 52px;
-  background: linear-gradient(180deg, #1f8a58, #0c4530);
-}
-
-.home--xmas .festiveTreeLayer--mid {
-  top: 48px;
-  width: 92px;
-  height: 58px;
-  background:
-    radial-gradient(circle at 34% 58%, #f6e6a8 0 1.6px, transparent 2.2px),
-    radial-gradient(circle at 70% 44%, #e60012 0 1.6px, transparent 2.2px),
-    linear-gradient(180deg, #1a7a4e, #0a3b29);
-}
-
-.home--xmas .festiveTreeLayer--bottom {
-  top: 86px;
-  width: 124px;
-  height: 62px;
-  background:
-    radial-gradient(circle at 28% 62%, #f6e6a8 0 1.8px, transparent 2.4px),
-    radial-gradient(circle at 66% 46%, #f6e6a8 0 1.8px, transparent 2.4px),
-    radial-gradient(circle at 48% 82%, #e60012 0 1.8px, transparent 2.4px),
-    linear-gradient(180deg, #186b45, #082f21);
-}
-
-.home--xmas .festiveTreeTrunk {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: 14px;
-  height: 18px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #6b4526, #3d2614);
-}
-
-.home--xmas .festiveTreeStar {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  width: 15px;
-  height: 15px;
-  background: linear-gradient(180deg, #fff6d2, #e0bc4a);
-  clip-path: polygon(
-    50% 0%, 61% 35%, 98% 35%, 68% 57%,
-    79% 91%, 50% 70%, 21% 91%, 32% 57%,
-    2% 35%, 39% 35%
-  );
-  box-shadow: 0 0 14px rgba(246, 230, 168, 0.85);
+  user-select: none;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.45));
 }
 
 /* ---------- 下沿雪坡 ---------- */

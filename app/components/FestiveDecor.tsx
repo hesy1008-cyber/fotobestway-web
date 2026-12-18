@@ -4,6 +4,8 @@
  * 全部元素 pointer-events: none，不拦截轮播与按钮点击。
  */
 
+import FestiveTree from "./FestiveTree";
+
 const RIBBON_FULL: Record<string, string> = {
   en: "Merry Christmas & Happy New Year — Factory Direct, Global Shipping",
   zh: "圣诞快乐 · 新年快乐 — 工厂直供，全球发货",
@@ -47,14 +49,8 @@ export default function FestiveDecor({ locale = "en" }: { locale?: string }) {
         ))}
       </div>
 
-      {/* 角落圣诞树 */}
-      <div className="festiveTree">
-        <span className="festiveTreeStar" />
-        <span className="festiveTreeLayer festiveTreeLayer--top" />
-        <span className="festiveTreeLayer festiveTreeLayer--mid" />
-        <span className="festiveTreeLayer festiveTreeLayer--bottom" />
-        <span className="festiveTreeTrunk" />
-      </div>
+      {/* 角落圣诞树（内联 SVG） */}
+      <FestiveTree />
 
       {/* 下沿雪坡 */}
       <div className="festiveSnowDrift" />
