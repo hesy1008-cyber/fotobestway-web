@@ -65,6 +65,7 @@ export default function AdminLayout({
         { href: "/admin/media", label: "首页内容" },
         { href: "/admin/about", label: "关于页" },
         { href: "/admin/news", label: "新闻管理" },
+        { href: "/admin/settings", label: "节日版面" },
       ],
     },
     {

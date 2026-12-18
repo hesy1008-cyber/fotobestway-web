@@ -1,0 +1,408 @@
+/* =========================================================
+   圣诞节首页版面（仅在 <main class="home--xmas"> 内生效）
+   作用域严格限定在首页，后台与其他页面完全不受影响。
+   全部为 CSS，不引入任何图片请求。
+========================================================= */
+
+.home--xmas {
+  /* 节日色板：墨绿 / 金 / 品牌红 / 雪白 */
+  --xmas-green-deep: #051f18;
+  --xmas-green: #0b3b2e;
+  --xmas-green-light: #1a7a4e;
+  --xmas-gold: #d4af37;
+  --xmas-gold-light: #f6e6a8;
+  --xmas-red: #e60012;
+}
+
+/* ---------- 首屏：色调 ---------- */
+
+.home--xmas .heroOverlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 26, 20, 0.86) 0%,
+      rgba(4, 26, 20, 0.46) 46%,
+      rgba(74, 8, 16, 0.34) 100%
+    ),
+    radial-gradient(circle at 80% 18%, rgba(212, 175, 55, 0.2), transparent 56%);
+}
+
+.home--xmas .heroContent button {
+  background: var(--xmas-red);
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(246, 230, 168, 0.75),
+    0 12px 34px rgba(0, 0, 0, 0.42);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.home--xmas .heroContent button:hover {
+  background: var(--xmas-gold);
+  color: var(--xmas-green-deep);
+  box-shadow:
+    0 0 0 1px rgba(246, 230, 168, 0.95),
+    0 14px 38px rgba(0, 0, 0, 0.48);
+}
+
+/* 底部指示器上移，给雪坡让位（原 bottom: 35px） */
+.home--xmas .heroIndicators {
+  bottom: 66px;
+}
+
+/* ---------- 装饰层容器 ---------- */
+
+.home--xmas .festiveDecor {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ---------- 顶部问候条 ---------- */
+
+.home--xmas .festiveRibbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  background: linear-gradient(90deg, #06231b 0%, #104a35 50%, #06231b 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.7);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  color: var(--xmas-gold-light);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.home--xmas .festiveRibbonStar {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  background: var(--xmas-gold);
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.75);
+}
+
+.home--xmas .festiveRibbonShort {
+  display: none;
+}
+
+/* ---------- 贺卡式金框 ---------- */
+
+.home--xmas .festiveFrame {
+  position: absolute;
+  top: 60px;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.16);
+  pointer-events: none;
+}
+
+.home--xmas .festiveCorner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--xmas-gold-light);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(246, 230, 168, 0.7);
+}
+
+.home--xmas .festiveCorner--tl { top: -5px; left: -5px; }
+.home--xmas .festiveCorner--tr { top: -5px; right: -5px; }
+.home--xmas .festiveCorner--bl { bottom: -5px; left: -5px; }
+.home--xmas .festiveCorner--br { bottom: -5px; right: -5px; }
+
+/* ---------- 飘雪 ---------- */
+
+.home--xmas .festiveSnow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.home--xmas .festiveFlake {
+  position: absolute;
+  top: 0;
+  display: block;
+  border-radius: 50%;
+  opacity: 0.75;
+  background: radial-gradient(circle, #fff 0 1.4px, rgba(255, 255, 255, 0) 2px);
+  animation-name: festiveSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.home--xmas .festiveFlake::before,
+.home--xmas .festiveFlake::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1.5px;
+  background: #fff;
+  border-radius: 1px;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.85);
+}
+
+.home--xmas .festiveFlake::before {
+  transform: rotate(45deg);
+}
+
+.home--xmas .festiveFlake::after {
+  transform: rotate(-45deg);
+}
+
+@keyframes festiveSnowFall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(18px, 96vh, 0);
+    opacity: 0;
+  }
+}
+
+/* 每片雪花的横向位置 / 尺寸 / 节奏（负延迟让首屏就有雪在空中） */
+.home--xmas .festiveFlake:nth-child(1)  { left: 3%;  width: 9px;  height: 9px;  animation-delay: -2.0s; animation-duration: 13s; }
+.home--xmas .festiveFlake:nth-child(2)  { left: 12%; width: 7px;  height: 7px;  animation-delay: -7.4s; animation-duration: 16s; }
+.home--xmas .festiveFlake:nth-child(3)  { left: 21%; width: 11px; height: 11px; animation-delay: -4.1s; animation-duration: 15s; }
+.home--xmas .festiveFlake:nth-child(4)  { left: 30%; width: 6px;  height: 6px;  animation-delay: -9.1s; animation-duration: 12s; }
+.home--xmas .festiveFlake:nth-child(5)  { left: 38%; width: 10px; height: 10px; animation-delay: -5.6s; animation-duration: 17s; }
+.home--xmas .festiveFlake:nth-child(6)  { left: 47%; width: 8px;  height: 8px;  animation-delay: -1.8s; animation-duration: 14s; }
+.home--xmas .festiveFlake:nth-child(7)  { left: 55%; width: 12px; height: 12px; animation-delay: -11.2s; animation-duration: 18s; }
+.home--xmas .festiveFlake:nth-child(8)  { left: 63%; width: 7px;  height: 7px;  animation-delay: -3.0s; animation-duration: 11s; }
+.home--xmas .festiveFlake:nth-child(9)  { left: 71%; width: 9px;  height: 9px;  animation-delay: -6.4s; animation-duration: 15s; }
+.home--xmas .festiveFlake:nth-child(10) { left: 79%; width: 6px;  height: 6px;  animation-delay: -1.6s; animation-duration: 13s; }
+.home--xmas .festiveFlake:nth-child(11) { left: 87%; width: 11px; height: 11px; animation-delay: -12.0s; animation-duration: 16s; }
+.home--xmas .festiveFlake:nth-child(12) { left: 94%; width: 8px;  height: 8px;  animation-delay: -4.5s; animation-duration: 12s; }
+.home--xmas .festiveFlake:nth-child(13) { left: 7%;  width: 6px;  height: 6px;  animation-delay: -9.6s; animation-duration: 17s; }
+.home--xmas .festiveFlake:nth-child(14) { left: 27%; width: 8px;  height: 8px;  animation-delay: -13.2s; animation-duration: 14s; }
+.home--xmas .festiveFlake:nth-child(15) { left: 44%; width: 10px; height: 10px; animation-delay: -8.8s; animation-duration: 19s; }
+.home--xmas .festiveFlake:nth-child(16) { left: 59%; width: 7px;  height: 7px;  animation-delay: -14.4s; animation-duration: 13s; }
+.home--xmas .festiveFlake:nth-child(17) { left: 75%; width: 9px;  height: 9px;  animation-delay: -2.9s; animation-duration: 16s; }
+.home--xmas .festiveFlake:nth-child(18) { left: 91%; width: 10px; height: 10px; animation-delay: -10.6s; animation-duration: 15s; }
+.home--xmas .festiveFlake:nth-child(19) { left: 16%; width: 7px;  height: 7px;  animation-delay: -15.6s; animation-duration: 18s; }
+.home--xmas .festiveFlake:nth-child(20) { left: 33%; width: 9px;  height: 9px;  animation-delay: -7.2s;  animation-duration: 14s; }
+.home--xmas .festiveFlake:nth-child(21) { left: 51%; width: 6px;  height: 6px;  animation-delay: -16.8s; animation-duration: 12s; }
+.home--xmas .festiveFlake:nth-child(22) { left: 67%; width: 10px; height: 10px; animation-delay: -5.2s;  animation-duration: 17s; }
+.home--xmas .festiveFlake:nth-child(23) { left: 83%; width: 7px;  height: 7px;  animation-delay: -13.6s; animation-duration: 13s; }
+.home--xmas .festiveFlake:nth-child(24) { left: 9%;  width: 10px; height: 10px; animation-delay: -11.8s; animation-duration: 19s; }
+.home--xmas .festiveFlake:nth-child(25) { left: 41%; width: 7px;  height: 7px;  animation-delay: -18.2s; animation-duration: 15s; }
+.home--xmas .festiveFlake:nth-child(26) { left: 96%; width: 6px;  height: 6px;  animation-delay: -6.6s;  animation-duration: 14s; }
+
+/* ---------- 角落圣诞树 ---------- */
+
+.home--xmas .festiveTree {
+  position: absolute;
+  right: 44px;
+  bottom: 62px;
+  z-index: 3;
+  width: 132px;
+  height: 158px;
+  pointer-events: none;
+}
+
+.home--xmas .festiveTreeLayer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.home--xmas .festiveTreeLayer--top {
+  top: 14px;
+  width: 62px;
+  height: 52px;
+  background: linear-gradient(180deg, #1f8a58, #0c4530);
+}
+
+.home--xmas .festiveTreeLayer--mid {
+  top: 48px;
+  width: 92px;
+  height: 58px;
+  background:
+    radial-gradient(circle at 34% 58%, #f6e6a8 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 70% 44%, #e60012 0 1.6px, transparent 2.2px),
+    linear-gradient(180deg, #1a7a4e, #0a3b29);
+}
+
+.home--xmas .festiveTreeLayer--bottom {
+  top: 86px;
+  width: 124px;
+  height: 62px;
+  background:
+    radial-gradient(circle at 28% 62%, #f6e6a8 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at 66% 46%, #f6e6a8 0 1.8px, transparent 2.4px),
+    radial-gradient(circle at 48% 82%, #e60012 0 1.8px, transparent 2.4px),
+    linear-gradient(180deg, #186b45, #082f21);
+}
+
+.home--xmas .festiveTreeTrunk {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 18px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #6b4526, #3d2614);
+}
+
+.home--xmas .festiveTreeStar {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 15px;
+  background: linear-gradient(180deg, #fff6d2, #e0bc4a);
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%,
+    79% 91%, 50% 70%, 21% 91%, 32% 57%,
+    2% 35%, 39% 35%
+  );
+  box-shadow: 0 0 14px rgba(246, 230, 168, 0.85);
+}
+
+/* ---------- 下沿雪坡 ---------- */
+
+.home--xmas .festiveSnowDrift {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -1px;
+  z-index: 3;
+  height: 46px;
+  pointer-events: none;
+}
+
+/* 平底雪层：保证左右两端不会漏出图片 */
+.home--xmas .festiveSnowDrift::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16px;
+  background: #fff;
+}
+
+/* 弧形雪脊：中间最高，两端收到平底上 */
+.home--xmas .festiveSnowDrift::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, #fff 70%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* ---------- 响应式 ---------- */
+
+/* 中等屏（笔记本 1024–1200）：树保留但等比缩小，避免压到标题 */
+@media (max-width: 1200px) and (min-width: 901px) {
+  .home--xmas .festiveTree {
+    right: 34px;
+    bottom: 40px;
+    transform: scale(0.82);
+    transform-origin: bottom right;
+  }
+}
+
+@media (max-width: 900px) {
+  .home--xmas .festiveTree {
+    display: none;
+  }
+}
+
+/* 问候条：窄屏换成短文案，避免截断 */
+@media (max-width: 900px) {
+  .home--xmas .festiveRibbonFull {
+    display: none;
+  }
+
+  .home--xmas .festiveRibbonShort {
+    display: inline;
+  }
+}
+
+@media (max-width: 768px) {
+  .home--xmas .festiveRibbon {
+    height: 38px;
+    gap: 10px;
+    padding: 0 14px;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+  }
+
+  .home--xmas .festiveFrame {
+    top: 50px;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .home--xmas .festiveSnowDrift {
+    height: 34px;
+  }
+
+  .home--xmas .festiveSnowDrift::before {
+    height: 12px;
+  }
+
+  .home--xmas .festiveSnowDrift::after {
+    height: 34px;
+  }
+
+  .home--xmas .heroIndicators {
+    bottom: 52px;
+  }
+
+  /* 窄屏雪花等比缩小（scale 独立于 transform 动画，不会打断飘落） */
+  .home--xmas .festiveFlake {
+    scale: 0.62;
+  }
+}
+
+/* 尊重系统「减少动态效果」设置：关闭飘雪动画，保留静态雪点 */
+@media (prefers-reduced-motion: reduce) {
+  .home--xmas .festiveFlake {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  .home--xmas .festiveFlake:nth-child(odd) {
+    top: 22%;
+  }
+
+  .home--xmas .festiveFlake:nth-child(even) {
+    top: 58%;
+  }
+}

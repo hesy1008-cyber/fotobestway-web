@@ -173,6 +173,13 @@ model TranslationCache {
   @@index([sourceHash, fromLang, toLang])
 }
 
+/// 站点级开关（key-value）。当前用于节日版面：festiveTheme = "none" | "xmas"
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
 model News {
   id           String   @id @default(cuid())
   title        String

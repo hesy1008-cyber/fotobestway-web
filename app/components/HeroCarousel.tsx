@@ -7,6 +7,8 @@ import { useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
 
+import FestiveDecor from "./FestiveDecor";
+
 import "swiper/css";
 import "swiper/css/effect-fade";
 
@@ -115,9 +117,12 @@ function localize(text: string, locale: string): string {
 export default function HeroCarousel({
   slides,
   locale = "en",
+  festive = false,
 }: {
   slides?: HeroSlide[];
   locale?: string;
+  /** 开启后叠加圣诞节装饰层（问候条、金框、飘雪、雪坡） */
+  festive?: boolean;
 }) {
   const data =
     slides && slides.length > 0
@@ -202,6 +207,9 @@ export default function HeroCarousel({
           );
         })}
       </div>
+
+      {/* 圣诞装饰层（纯 CSS，不拦截点击） */}
+      {festive && <FestiveDecor locale={locale} />}
     </section>
   );
 }

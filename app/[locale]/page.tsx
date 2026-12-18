@@ -7,6 +7,7 @@ import SocialIcons from "@/app/components/SocialIcons";
 import { prisma } from "@/app/lib/prisma";
 import { getMessages } from "@/app/i18n/messages";
 import { type Locale } from "@/app/i18n/config";
+import { getFestiveTheme } from "@/app/lib/siteSettings";
 
 // ISR：5 分钟自动增量更新（后台修改时会手动 revalidate 立即生效）
 export const revalidate = 300;
@@ -15,6 +16,9 @@ export const revalidate = 300;
 export default async function Home({ params }: { params: Promise<{ locale: string }> }){
   const { locale } = await params;
   const t = getMessages(locale as Locale);
+
+// 后台「节日版面」开关：xmas 时首页启用圣诞首屏（其他页面不受影响）
+const festive = (await getFestiveTheme()) === "xmas";
 
 const banners = await prisma.banner.findMany({
   where: { isActive: true },
@@ -39,7 +43,7 @@ return(
 
 
 
-<main>
+<main className={festive ? "home--xmas" : undefined}>
 
 
 
@@ -48,7 +52,7 @@ return(
 
 
 
-<HeroCarousel slides={slides} locale={locale} />
+<HeroCarousel slides={slides} locale={locale} festive={festive} />
 
 
 

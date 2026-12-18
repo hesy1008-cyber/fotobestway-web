@@ -13,6 +13,7 @@ import "./styles/admin.css";
 import "./styles/contact.css";
 import "./styles/support.css";
 import "./styles/inquiry.css";
+import "./styles/festive.css";
 
 export const metadata: Metadata = {
   title: "Fotobestway",
