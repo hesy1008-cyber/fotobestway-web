@@ -36,7 +36,8 @@ export default function FestiveDecor({ locale = "en" }: { locale?: string }) {
       </div>
 
       {/* 问候条下沿的积雪挂边（独立元素，绕开 ribbon 的 overflow 裁剪） */}
-      <SnowCap variant="ribbon" />
+      {/* 横幅用「密集圆雪团」素材，雪团圆润无长垂冰，压在条上不显钟乳石感 */}
+      <SnowCap variant="ribbon" index={1} />
 
       {/* 贺卡式金色内框 + 四角菱形 */}
       <div className="festiveFrame">

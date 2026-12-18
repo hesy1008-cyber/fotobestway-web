@@ -27,7 +27,7 @@ export default async function ProductCategories({
       </div>
 
       <div className="categoryGrid">
-        {categories.map((item) => {
+        {categories.map((item, index) => {
           // 优先用翻译文件里的分类名称，没有就用数据库里的
           const categoryName = t.categories[item.slug as keyof typeof t.categories] || item.name;
           
@@ -48,7 +48,7 @@ export default async function ProductCategories({
 
               <div className="categoryMask"></div>
 
-              {festive && <SnowCap variant="card" />}
+              {festive && <SnowCap variant="card" index={index} />}
 
               <div className="categoryText">
                 <h3>{categoryName}</h3>

@@ -172,7 +172,7 @@ export default function HeroCarousel({
 
               <Link href={slide.buttonLink || "/products"}>
                 <button>
-                  {festive && <SnowCap variant="button" />}
+                  {festive && <SnowCap variant="button" index={index} />}
                   <span className="heroBtnLabel">
                     {localize(slide.buttonText || "Explore Products", locale)}
                   </span>
