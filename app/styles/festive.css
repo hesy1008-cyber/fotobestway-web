@@ -76,7 +76,7 @@
   justify-content: center;
   gap: 14px;
   /* 上沿留给积雪，文字整体下移，雪团垂到条外画面里 */
-  padding: 24px 20px 0;
+  padding: 16px 20px 0;
   box-sizing: border-box;
   background: linear-gradient(90deg, #06231b 0%, #104a35 50%, #06231b 100%);
   border-bottom: 1px solid rgba(212, 175, 55, 0.7);
@@ -356,13 +356,14 @@
   filter: drop-shadow(0 4px 5px rgba(3, 18, 30, 0.4));
 }
 
-/* 按钮顶沿：素材宽 700、按高度 30 缩放后约 375 宽，任何按钮宽度都铺满 */
+/* 按钮顶沿：左右各溢出 5px、顶边贴齐，下缘雪团垂坠（路径素材随宽度等比铺满） */
 .home--xmas .snowCap--button {
-  left: 0;
+  left: -5px;
   top: 0;
-  width: 100%;
-  height: 30px;
-  filter: brightness(1.14) saturate(0.96) drop-shadow(0 4px 6px rgba(90, 0, 0, 0.55));
+  width: calc(100% + 10px);
+  height: 34px;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 3px 5px rgba(80, 0, 0, 0.5));
 }
 
 /* 分类卡片顶沿：雪檐压住图片上边，圆雪团垂到图上 */
@@ -379,7 +380,7 @@
 /* 横幅下沿：厚雪压在条底，圆雪团垂到画面里 */
 .home--xmas .snowCap--ribbon {
   left: 0;
-  top: 44px;
+  top: 47px;
   width: 100%;
   height: 46px;
   z-index: 4;
@@ -424,7 +425,7 @@
   .home--xmas .festiveRibbon {
     height: 38px;
     gap: 10px;
-    padding: 0 14px;
+    padding: 7px 14px 0;
     font-size: 11px;
     letter-spacing: 1.6px;
   }
@@ -449,7 +450,7 @@
   }
 
   .home--xmas .snowCap--ribbon {
-    top: 26px;
+    top: 29px;
     height: 34px;
   }
 
@@ -459,10 +460,10 @@
 
   /* 窄屏按钮积雪：等比缩放，只略收高度 */
   .home--xmas .snowCap--button {
-    left: 0;
+    left: -4px;
     top: 0;
-    width: 100%;
-    height: 24px;
+    width: calc(100% + 8px);
+    height: 26px;
   }
 
   /* 窄屏卡片：等比缩到卡高，雪团不会被压扁 */
