@@ -61,7 +61,7 @@ return(
 {/* PRODUCT CATEGORIES */}
 
 
-<ProductCategories locale={locale} />
+<ProductCategories locale={locale} festive={festive} />
 
 
 {/* GALLERY SHOWCASE */}

@@ -3,8 +3,15 @@ import Link from "next/link";
 import { prisma } from "@/app/lib/prisma";
 import { getMessages } from "@/app/i18n/messages";
 import { type Locale } from "@/app/i18n/config";
+import SnowCap from "./SnowCap";
 
-export default async function ProductCategories({ locale = "en" }: { locale?: string }) {
+export default async function ProductCategories({
+  locale = "en",
+  festive = false,
+}: {
+  locale?: string;
+  festive?: boolean;
+}) {
   const categories = await prisma.category.findMany({
     orderBy: { sortOrder: "asc" },
   });
@@ -40,6 +47,8 @@ export default async function ProductCategories({ locale = "en" }: { locale?: st
               />
 
               <div className="categoryMask"></div>
+
+              {festive && <SnowCap variant="card" />}
 
               <div className="categoryText">
                 <h3>{categoryName}</h3>

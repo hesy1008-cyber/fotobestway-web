@@ -8,6 +8,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
 
 import FestiveDecor from "./FestiveDecor";
+import SnowCap from "./SnowCap";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
@@ -170,7 +171,12 @@ export default function HeroCarousel({
               {slide.desc && <p>{localize(slide.desc, locale)}</p>}
 
               <Link href={slide.buttonLink || "/products"}>
-                <button>{localize(slide.buttonText || "Explore Products", locale)}</button>
+                <button>
+                  {festive && <SnowCap variant="button" />}
+                  <span className="heroBtnLabel">
+                    {localize(slide.buttonText || "Explore Products", locale)}
+                  </span>
+                </button>
               </Link>
             </div>
           </SwiperSlide>

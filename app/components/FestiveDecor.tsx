@@ -5,6 +5,7 @@
  */
 
 import FestiveTree from "./FestiveTree";
+import SnowCap from "./SnowCap";
 
 const RIBBON_FULL: Record<string, string> = {
   en: "Merry Christmas & Happy New Year — Factory Direct, Global Shipping",
@@ -35,7 +36,7 @@ export default function FestiveDecor({ locale = "en" }: { locale?: string }) {
       </div>
 
       {/* 问候条下沿的积雪挂边（独立元素，绕开 ribbon 的 overflow 裁剪） */}
-      <div className="festiveRibbonSnow" />
+      <SnowCap variant="ribbon" />
 
       {/* 贺卡式金色内框 + 四角菱形 */}
       <div className="festiveFrame">
