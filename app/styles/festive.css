@@ -309,15 +309,13 @@
   filter: drop-shadow(0 4px 5px rgba(3, 18, 30, 0.4));
 }
 
-/* 按钮顶沿 */
+/* 按钮顶沿：素材宽 700、按高度 30 缩放后约 375 宽，任何按钮宽度都铺满 */
 .home--xmas .snowCap--button {
-  left: -4px;
+  left: 0;
   top: 0;
-  width: calc(100% + 8px);
+  width: 100%;
   height: 30px;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 8%);
-  filter: brightness(1.1) drop-shadow(0 4px 6px rgba(90, 0, 0, 0.55));
+  filter: brightness(1.14) saturate(0.96) drop-shadow(0 4px 6px rgba(90, 0, 0, 0.55));
 }
 
 /* 分类卡片顶沿：雪檐压住图片上边，圆雪团垂到图上 */
@@ -414,9 +412,9 @@
 
   /* 窄屏按钮积雪：等比缩放，只略收高度 */
   .home--xmas .snowCap--button {
-    left: -4px;
+    left: 0;
     top: 0;
-    width: calc(100% + 8px);
+    width: 100%;
     height: 24px;
   }
 
