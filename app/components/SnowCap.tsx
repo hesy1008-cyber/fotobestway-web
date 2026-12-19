@@ -14,10 +14,13 @@ type Variant = "button" | "card" | "ribbon";
 const BANDS: Record<Variant, string[]> = {
   // 按钮只留一张：多张素材的左右边界不一样，轮换会让每张轮播图的雪左右错位
   button: ["/festive/snow-btn-fix.webp"],
-  // 卡片同样只留一张：850×56 的最密窗口，左右两端满覆盖，铺满整卡不漏边
-  card: ["/festive/snow-card-fix.webp"],
+  // 卡片用整条雪带，每张卡取不同横段（见 CARD_SHIFTS），形状各异但都是实心两端
+  card: ["/festive/snow-card-band.webp"],
   ribbon: ["/festive/snow-ledge-c.webp"],
 };
+
+/** 卡片依次取雪带的左 / 中左 / 中右 / 右段，四张不重样且横向都满覆盖 */
+const CARD_SHIFTS = ["0%", "34%", "67%", "100%"];
 
 export default function SnowCap({
   variant = "button",
@@ -30,11 +33,15 @@ export default function SnowCap({
 }) {
   const list = BANDS[variant];
   const i = ((index % list.length) + list.length) % list.length;
+  const shift = CARD_SHIFTS[((index % CARD_SHIFTS.length) + CARD_SHIFTS.length) % CARD_SHIFTS.length];
 
   return (
     <div
       className={`snowCap snowCap--${variant}${className ? " " + className : ""}`}
-      style={{ backgroundImage: `url("${list[i]}")` }}
+      style={{
+        backgroundImage: `url("${list[i]}")`,
+        ...(variant === "card" ? { backgroundPosition: `${shift} 0` } : {}),
+      }}
       aria-hidden="true"
     />
   );

@@ -159,6 +159,11 @@
   z-index: 0;
 }
 
+/* 两侧有部分挂件塞进松枝里面，只露出半截，避免整排都浮在枝叶表面 */
+.home--xmas .garlandSlot--behind {
+  z-index: 0;
+}
+
 .home--xmas .garlandRow--top .garlandSlot {
   z-index: 2;
 }
@@ -466,14 +471,14 @@
   filter: saturate(0.96) drop-shadow(0 3px 5px rgba(80, 0, 0, 0.5));
 }
 
-/* 分类卡片顶沿：雪檐压住图片上边，横向铺满整卡，高度随卡宽等比，雪团自然收尾不被切平 */
+/* 分类卡片顶沿：从整条雪带里取一段压在图片上边，高度随卡宽等比，雪团自然收尾不被切平 */
 .home--xmas .snowCap--card {
   left: 0;
   top: 0;
   width: 100%;
   height: auto;
   aspect-ratio: 850 / 120;
-  background-size: 100% 100%;
+  background-size: auto 100%;
   background-position: 50% 0;
   filter: saturate(0.96) drop-shadow(0 7px 10px rgba(2, 14, 24, 0.5));
 }
@@ -546,7 +551,12 @@
   }
 
   .home--xmas .garlandCol--left {
-    left: 32px;
+    left: 30px;
+  }
+
+  /* 右列要跟着 46px 的松枝带走，否则挂件会飘在图片上 */
+  .home--xmas .garlandCol--right {
+    right: 26px;
   }
 
   .home--xmas .garlandCol--left .garlandSlot:nth-child(n + 6),
@@ -556,7 +566,7 @@
 
   /* 窄屏挂件收小一档，但仍是整排密挂 */
   .home--xmas .garlandPic {
-    width: 20px !important;
+    width: 26px !important;
   }
 
   .home--xmas .garlandThread {
@@ -637,6 +647,10 @@
 
   .home--xmas .garlandCol--left {
     left: 24px;
+  }
+
+  .home--xmas .garlandPic {
+    width: 20px !important;
   }
 }
 
