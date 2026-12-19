@@ -1,8 +1,8 @@
 /**
- * 圣诞花环框饰：两侧竖向松枝花环 + 从顶沿积雪里垂出来的小挂件
+ * 圣诞花环框饰：两侧竖向松枝花环 + 挂在松枝表面的礼物挂件
  *
- * 顶沿不再铺整条松枝，只保留一排从雪里钻出来的小饰物；
- * 松枝带改到 banner 左右两边，竖直叠排，饰物挂在松枝带内侧。
+ * 松枝带只在 banner 左右两边，竖直叠排并延伸到积雪下方；
+ * 顶沿积雪上的挂件在 <FestiveSnowTop />（层级高于积雪），这里只管两侧。
  * 全部素材为透明底插画位图，pointer-events: none。
  */
 
@@ -25,26 +25,6 @@ const PICS: Record<string, Pic> = {
 };
 
 export { PICS };
-
-/** 从雪里垂出来的小饰物（挂在雪下沿，高低、大小、露出量都错落） */
-const SMALL_KEYS = [
-  "ball", "snow", "bell", "candy", "holly", "star", "ball", "gift", "snow",
-  "bell", "candy", "holly", "ball", "star", "snow", "bell", "candy", "gift",
-] as const;
-const SMALL_SIZE = [38, 30, 42, 34, 28, 44, 36, 32, 40, 30, 38, 34, 46, 30, 36, 42, 32, 38];
-const SMALL_THREAD = [4, 0, 8, 2, 10, 0, 6, 4, 0, 8, 2, 10, 0, 6, 4, 0, 8, 2];
-const SMALL_DY = [10, 2, 18, 6, 24, 0, 12, 4, 20, 8, 22, 2, 14, 6, 18, 4, 26, 10];
-
-/** 右侧空档里垂下来的大件（避开 hero 标题区） */
-const HANG: { key: keyof typeof PICS; left: number; size: number; thread: number }[] = [
-  { key: "cane", left: 62, size: 34, thread: 8 },
-  { key: "sock", left: 68, size: 32, thread: 5 },
-  { key: "gift", left: 74, size: 30, thread: 12 },
-  { key: "bell", left: 80, size: 28, thread: 6 },
-  { key: "bow", left: 86, size: 34, thread: 4 },
-  { key: "ball", left: 92, size: 28, thread: 10 },
-  { key: "holly", left: 96, size: 26, thread: 5 },
-];
 
 /** 左侧松枝带上的挂件：dx 让每件在松枝带宽度内左右错落 */
 const LEFT: { key: keyof typeof PICS; top: number; size: number; thread: number; dx: number }[] = [
@@ -107,34 +87,6 @@ export default function FestiveGarland() {
       {/* 两侧竖直松枝带：贴住 banner 左右边缘，竖版素材平铺，枝头完整包住图片边 */}
       <span className="wreathSide wreathSide--left" />
       <span className="wreathSide wreathSide--right" />
-
-      {/* 顶沿：只留从积雪里垂出来的小饰物，不再铺松枝 */}
-      <div className="garlandRow garlandRow--top">
-        <div className="garlandTier garlandTier--small">
-          {SMALL_KEYS.map((k, i) => (
-            <span
-              key={`s${i}`}
-              className="garlandSlot"
-              style={{ left: `${3 + i * 5.3}%`, top: SMALL_DY[i] }}
-            >
-              <Item
-                pic={PICS[k]}
-                size={SMALL_SIZE[i]}
-                thread={SMALL_THREAD[i]}
-                delay={(i % 7) * 0.5}
-              />
-            </span>
-          ))}
-        </div>
-
-        <div className="garlandTier garlandTier--hang">
-          {HANG.map((it, i) => (
-            <span key={`h${i}`} className="garlandSlot" style={{ left: `${it.left}%`, top: 0 }}>
-              <Item pic={PICS[it.key]} size={it.size} thread={it.thread} delay={0.6 + i * 0.4} />
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* 两侧挂件全部压在松枝表面（z-index 高于松枝带），左右错落 */}
       <div className="garlandCol garlandCol--left">

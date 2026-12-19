@@ -570,6 +570,11 @@
     inset: 50px 12px 12px;
   }
 
+  /* 窄屏顶沿挂件隔一个显示，避免挤成一团 */
+  .home--xmas .festiveSnowTop .garlandSlot:nth-child(even) {
+    display: none;
+  }
+
   .home--xmas .garlandCol--left .garlandSlot:nth-child(n + 6),
   .home--xmas .garlandCol--right .garlandSlot:nth-child(n + 6) {
     display: none;
