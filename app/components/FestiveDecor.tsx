@@ -5,6 +5,7 @@
  */
 
 import FestiveTree from "./FestiveTree";
+import FestiveGarland from "./FestiveGarland";
 import SnowCap from "./SnowCap";
 
 const RIBBON_FULL: Record<string, string> = {
@@ -46,6 +47,9 @@ export default function FestiveDecor({ locale = "en" }: { locale?: string }) {
         <span className="festiveCorner festiveCorner--bl" />
         <span className="festiveCorner festiveCorner--br" />
       </div>
+
+      {/* 金框上的拐杖糖 / 圣诞袜 / 彩球 / 铃铛 / 糖果 */}
+      <FestiveGarland />
 
       {/* 飘雪 */}
       <div className="festiveSnow">

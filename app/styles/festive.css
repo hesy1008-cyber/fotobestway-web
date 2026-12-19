@@ -123,9 +123,132 @@
   right: 22px;
   bottom: 22px;
   z-index: 1;
-  border: 1px solid rgba(212, 175, 55, 0.55);
-  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.16);
+  /* 左右立柱换成红金交错的缎带，上下横线保持细金线并向两端收淡 */
+  border: 0;
+  background-image:
+    linear-gradient(90deg, rgba(246, 230, 168, 0.12), rgba(255, 243, 205, 0.9) 50%, rgba(246, 230, 168, 0.12)),
+    linear-gradient(90deg, rgba(246, 230, 168, 0.12), rgba(255, 243, 205, 0.9) 50%, rgba(246, 230, 168, 0.12)),
+    repeating-linear-gradient(180deg, #d4af37 0 13px, #a01f18 13px 26px),
+    repeating-linear-gradient(180deg, #d4af37 0 13px, #a01f18 13px 26px);
+  background-size:
+    100% 2px,
+    100% 2px,
+    3px 100%,
+    3px 100%;
+  background-position:
+    left top,
+    left bottom,
+    left top,
+    right top;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.14);
   pointer-events: none;
+}
+
+/* ---------- 框上的圣诞挂件 ---------- */
+
+.home--xmas .festiveGarland {
+  position: absolute;
+  inset: 60px 22px 22px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.home--xmas .garlandRow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+}
+
+/* 雪带下沿露出的金色挂绳，挂件都从这条绳上垂下来 */
+.home--xmas .garlandRow--top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 243, 205, 0) 0%,
+    rgba(255, 243, 205, 0.8) 10%,
+    rgba(255, 243, 205, 0.8) 90%,
+    rgba(255, 243, 205, 0) 100%
+  );
+  box-shadow: 0 0 6px rgba(255, 243, 205, 0.6);
+}
+
+.home--xmas .garlandRow--top .garlandSlot {
+  top: 6px;
+}
+
+.home--xmas .garlandCol {
+  position: absolute;
+  top: 62px;
+  bottom: 0;
+  width: 0;
+}
+
+.home--xmas .garlandCol--left {
+  left: 4px;
+}
+
+.home--xmas .garlandCol--right {
+  right: 4px;
+}
+
+.home--xmas .garlandSlot {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.home--xmas .garlandCol .garlandSlot {
+  left: 0;
+}
+
+.home--xmas .garlandItem {
+  display: block;
+}
+
+/* 挂件轻微摆动，像真的挂在绳上 */
+.home--xmas .garlandSway {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: garlandSway 5.2s ease-in-out infinite alternate;
+}
+
+.home--xmas .garlandThread {
+  display: block;
+  width: 1px;
+  background: linear-gradient(180deg, #fff3cd, rgba(246, 230, 168, 0.55));
+  box-shadow: 0 0 4px rgba(255, 243, 205, 0.7);
+}
+
+.home--xmas .garlandPic {
+  display: block;
+  height: auto;
+  filter: saturate(0.94) brightness(0.97) drop-shadow(0 5px 7px rgba(2, 12, 22, 0.5));
+}
+
+.home--xmas .garlandPine {
+  position: absolute;
+  left: -12px;
+  bottom: -14px;
+  display: block;
+  filter: drop-shadow(0 6px 10px rgba(2, 12, 22, 0.45));
+}
+
+@keyframes garlandSway {
+  from {
+    transform: rotate(-2.4deg);
+  }
+  to {
+    transform: rotate(2.4deg);
+  }
 }
 
 .home--xmas .festiveCorner {
@@ -422,6 +545,25 @@
 }
 
 @media (max-width: 768px) {
+  .home--xmas .festiveGarland {
+    inset: 50px 12px 12px;
+  }
+
+  .home--xmas .garlandRow--top .garlandSlot:nth-child(n + 5),
+  .home--xmas .garlandCol--left .garlandSlot:nth-child(n + 3),
+  .home--xmas .garlandCol--right,
+  .home--xmas .garlandPine {
+    display: none;
+  }
+
+  .home--xmas .garlandPic {
+    width: 26px !important;
+  }
+
+  .home--xmas .garlandThread {
+    height: 7px !important;
+  }
+
   .home--xmas .festiveRibbon {
     height: 38px;
     gap: 10px;
