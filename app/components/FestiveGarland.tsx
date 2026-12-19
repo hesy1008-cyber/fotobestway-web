@@ -143,27 +143,31 @@ export default function FestiveGarland() {
         </div>
 
         {/* 密插在松枝之间的饰物 */}
-        {SMALL_KEYS.map((k, i) => (
-          <span
-            key={`s${i}`}
-            className={`garlandSlot${i % 3 === 1 ? " garlandSlot--back" : ""}`}
-            style={{ left: `${3.2 + i * 3.23}%`, top: SMALL_DY[i] }}
-          >
-            <Item
-              pic={PICS[k]}
-              size={SMALL_SIZE[i]}
-              thread={SMALL_THREAD[i]}
-              delay={(i % 7) * 0.5}
-            />
-          </span>
-        ))}
+        <div className="garlandTier garlandTier--small">
+          {SMALL_KEYS.map((k, i) => (
+            <span
+              key={`s${i}`}
+              className={`garlandSlot${i % 3 === 1 ? " garlandSlot--back" : ""}`}
+              style={{ left: `${3.2 + i * 3.23}%`, top: SMALL_DY[i] }}
+            >
+              <Item
+                pic={PICS[k]}
+                size={SMALL_SIZE[i]}
+                thread={SMALL_THREAD[i]}
+                delay={(i % 7) * 0.5}
+              />
+            </span>
+          ))}
+        </div>
 
         {/* 右侧空档垂下来的大件 */}
-        {HANG.map((it, i) => (
-          <span key={`h${i}`} className="garlandSlot" style={{ left: `${it.left}%`, top: 8 }}>
-            <Item pic={PICS[it.key]} size={it.size} thread={it.thread} delay={0.6 + i * 0.4} />
-          </span>
-        ))}
+        <div className="garlandTier garlandTier--hang">
+          {HANG.map((it, i) => (
+            <span key={`h${i}`} className="garlandSlot" style={{ left: `${it.left}%`, top: 8 }}>
+              <Item pic={PICS[it.key]} size={it.size} thread={it.thread} delay={0.6 + i * 0.4} />
+            </span>
+          ))}
+        </div>
       </div>
 
       <div className="garlandCol garlandCol--left">

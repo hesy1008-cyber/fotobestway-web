@@ -143,6 +143,14 @@
 }
 
 /* 插在松枝后面的一组饰物，做出藏在枝叶里的层次 */
+.home--xmas .garlandTier {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+}
+
 .home--xmas .garlandSlot--back {
   z-index: 0;
 }
@@ -522,26 +530,35 @@
     display: none;
   }
 
+  /* 窄屏挂件隔一个显示，尺寸稍大，密而不碎 */
+  .home--xmas .garlandTier--small .garlandSlot:nth-child(even) {
+    display: none;
+  }
+
   .home--xmas .garlandPic {
-    width: 18px !important;
+    width: 22px !important;
   }
 
   .home--xmas .garlandThread {
-    height: 5px !important;
+    height: 4px !important;
   }
 
-  /* 窄屏花环收薄，避免占掉太多首屏高度 */
+  /* 窄屏花环收薄，并上提贴住积雪 */
   .home--xmas .garlandRow--top {
     height: 40px;
   }
 
   .home--xmas .wreathBoughs {
-    top: -10px;
-    height: 60px;
+    top: -22px;
+    height: 66px;
   }
 
   .home--xmas .wreathBough {
     width: 150px;
+  }
+
+  .home--xmas .garlandTier--hang .garlandPic {
+    width: 26px !important;
   }
 
   .home--xmas .festiveFrame {
