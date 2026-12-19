@@ -146,6 +146,14 @@
   transform: scaleX(-1);
 }
 
+/* 积雪表面上的挂件层：z-index 高于积雪（4），挂件压在雪团上、嵌在雪檐缝里 */
+.home--xmas .festiveSnowTop {
+  position: absolute;
+  inset: 82px 22px 22px;
+  z-index: 5;
+  pointer-events: none;
+}
+
 /* 插在松枝后面的一组饰物，做出藏在枝叶里的层次 */
 .home--xmas .garlandTier {
   position: absolute;
@@ -159,12 +167,9 @@
   z-index: 0;
 }
 
-/* 两侧有部分挂件塞进松枝里面，只露出半截，避免整排都浮在枝叶表面 */
-.home--xmas .garlandSlot--behind {
-  z-index: 0;
-}
-
-.home--xmas .garlandRow--top .garlandSlot {
+/* 顶沿一排挂在积雪下面（雪层 z-index 4 会盖住上半截），左右两列压在松枝表面 */
+.home--xmas .garlandRow,
+.home--xmas .garlandCol {
   z-index: 2;
 }
 
@@ -175,13 +180,13 @@
   width: 0;
 }
 
-/* 饰物挂在松枝带内侧，压在枝叶边上 */
+/* 饰物挂在松枝带正中，整串压在枝叶表面 */
 .home--xmas .garlandCol--left {
-  left: 62px;
+  left: 46px;
 }
 
 .home--xmas .garlandCol--right {
-  right: 62px;
+  right: 46px;
 }
 
 .home--xmas .garlandSlot {
@@ -551,12 +556,18 @@
   }
 
   .home--xmas .garlandCol--left {
-    left: 30px;
+    left: 23px;
   }
 
-  /* 右列要跟着 46px 的松枝带走，否则挂件会飘在图片上 */
+  /* 右列跟着 46px 的松枝带居中，压在枝叶正中 */
   .home--xmas .garlandCol--right {
-    right: 26px;
+    right: 23px;
+  }
+
+  /* 压雪挂件整组随雪带收高度，仍分布在雪沿上下 */
+  .home--xmas .festiveSnowTop {
+    --snowTopK: 0.58;
+    inset: 50px 12px 12px;
   }
 
   .home--xmas .garlandCol--left .garlandSlot:nth-child(n + 6),
@@ -646,11 +657,20 @@
   }
 
   .home--xmas .garlandCol--left {
-    left: 24px;
+    left: 17px;
+  }
+
+  .home--xmas .garlandCol--right {
+    right: 17px;
   }
 
   .home--xmas .garlandPic {
     width: 20px !important;
+  }
+
+  /* 小屏压雪挂件隔一个显示，密度跟着屏宽走 */
+  .home--xmas .festiveSnowTop .garlandSlot:nth-child(even) {
+    display: none;
   }
 }
 

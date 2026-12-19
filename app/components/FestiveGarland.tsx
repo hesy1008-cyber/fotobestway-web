@@ -24,15 +24,16 @@ const PICS: Record<string, Pic> = {
   bow: { src: "garland-bow", w: 256, h: 265 },
 };
 
-/** 从雪里垂出来的小饰物（顶沿一整排，高低、大小、露出量都错落） */
+export { PICS };
+
+/** 从雪里垂出来的小饰物（挂在雪下沿，高低、大小、露出量都错落） */
 const SMALL_KEYS = [
-  "ball", "snow", "bell", "candy", "holly", "star", "ball", "gift", "snow", "bell", "candy", "holly",
-  "ball", "star", "snow", "bell", "candy", "gift", "holly", "ball", "star", "snow", "bell", "candy",
-  "holly", "ball",
+  "ball", "snow", "bell", "candy", "holly", "star", "ball", "gift", "snow",
+  "bell", "candy", "holly", "ball", "star", "snow", "bell", "candy", "gift",
 ] as const;
-const SMALL_SIZE = [38, 30, 42, 34, 28, 44, 36, 32, 40, 30, 38, 34, 46, 30, 36, 42, 32, 38, 30, 44, 34, 38, 30, 42, 36, 32];
-const SMALL_THREAD = [4, 0, 8, 2, 10, 0, 6, 4, 0, 8, 2, 10, 0, 6, 4, 0, 8, 2, 10, 0, 6, 4, 0, 8, 2, 6];
-const SMALL_DY = [8, -6, 14, 2, 20, -2, 10, 4, -8, 16, 0, 22, -4, 12, 6, -2, 18, 0, 10, -10, 14, 2, 20, -6, 8, 16];
+const SMALL_SIZE = [38, 30, 42, 34, 28, 44, 36, 32, 40, 30, 38, 34, 46, 30, 36, 42, 32, 38];
+const SMALL_THREAD = [4, 0, 8, 2, 10, 0, 6, 4, 0, 8, 2, 10, 0, 6, 4, 0, 8, 2];
+const SMALL_DY = [10, 2, 18, 6, 24, 0, 12, 4, 20, 8, 22, 2, 14, 6, 18, 4, 26, 10];
 
 /** 右侧空档里垂下来的大件（避开 hero 标题区） */
 const HANG: { key: keyof typeof PICS; left: number; size: number; thread: number }[] = [
@@ -98,6 +99,8 @@ function Item({
   );
 }
 
+export { Item };
+
 export default function FestiveGarland() {
   return (
     <div className="festiveGarland" aria-hidden="true">
@@ -111,8 +114,8 @@ export default function FestiveGarland() {
           {SMALL_KEYS.map((k, i) => (
             <span
               key={`s${i}`}
-              className={`garlandSlot${i % 3 === 1 ? " garlandSlot--back" : ""}`}
-              style={{ left: `${2.6 + i * 3.78}%`, top: SMALL_DY[i] }}
+              className="garlandSlot"
+              style={{ left: `${3 + i * 5.3}%`, top: SMALL_DY[i] }}
             >
               <Item
                 pic={PICS[k]}
@@ -133,13 +136,10 @@ export default function FestiveGarland() {
         </div>
       </div>
 
+      {/* 两侧挂件全部压在松枝表面（z-index 高于松枝带），左右错落 */}
       <div className="garlandCol garlandCol--left">
         {LEFT.map((it, i) => (
-          <span
-            key={`l${i}`}
-            className={`garlandSlot${i % 3 === 1 ? " garlandSlot--behind" : ""}`}
-            style={{ top: it.top, left: it.dx }}
-          >
+          <span key={`l${i}`} className="garlandSlot" style={{ top: it.top, left: it.dx }}>
             <Item pic={PICS[it.key]} size={it.size} thread={it.thread} delay={0.9 + i * 0.7} />
           </span>
         ))}
@@ -147,11 +147,7 @@ export default function FestiveGarland() {
 
       <div className="garlandCol garlandCol--right">
         {RIGHT.map((it, i) => (
-          <span
-            key={`r${i}`}
-            className={`garlandSlot${i % 3 === 2 ? " garlandSlot--behind" : ""}`}
-            style={{ top: it.top, left: it.dx }}
-          >
+          <span key={`r${i}`} className="garlandSlot" style={{ top: it.top, left: it.dx }}>
             <Item pic={PICS[it.key]} size={it.size} thread={it.thread} delay={1.4 + i * 0.8} />
           </span>
         ))}

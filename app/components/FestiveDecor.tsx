@@ -6,6 +6,7 @@
 
 import FestiveTree from "./FestiveTree";
 import FestiveGarland from "./FestiveGarland";
+import FestiveSnowTop from "./FestiveSnowTop";
 import SnowCap from "./SnowCap";
 
 const FLAKE_COUNT = 34;
@@ -26,6 +27,9 @@ export default function FestiveDecor() {
 
       {/* 金框上的拐杖糖 / 圣诞袜 / 彩球 / 铃铛 / 糖果 */}
       <FestiveGarland />
+
+      {/* 压在积雪表面与雪沿周围的挂件 */}
+      <FestiveSnowTop />
 
       {/* 飘雪 */}
       <div className="festiveSnow">
