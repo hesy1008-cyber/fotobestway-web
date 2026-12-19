@@ -99,7 +99,6 @@
 /* ---------- 框上的圣诞挂件 ---------- */
 
 .home--xmas .festiveGarland {
-  --wreathSegH: 154px;
   position: absolute;
   inset: 82px 22px 22px;
   z-index: 3;
@@ -120,41 +119,31 @@
   height: 0;
 }
 
-/* 两侧竖直松枝带：段与段互相压叠，连成一条不出断口的枝叶 */
+/* 两侧竖直松枝带：贴住 banner 最外侧边缘，竖版素材上下平铺，两层错位盖住接缝 */
 .home--xmas .wreathSide {
   position: absolute;
-  top: -14px;
+  /* 顶部一路延伸到导航条下方，整段藏在积雪里，不在雪下沿留硬切口 */
+  top: -96px;
   bottom: 0;
-  width: 42px;
+  width: 82px;
   z-index: 1;
   pointer-events: none;
+  background-image: url("/festive/wreath-side-a.webp"), url("/festive/wreath-side-b.webp"),
+    url("/festive/wreath-side-a.webp");
+  background-repeat: repeat-y, repeat-y, repeat-y;
+  background-size: 82px auto, 82px auto, 82px auto;
+  background-position: 50% 0, 50% 105px, 50% 210px;
+  filter: saturate(0.96) brightness(0.97) drop-shadow(0 4px 8px rgba(2, 12, 20, 0.52));
 }
 
 .home--xmas .wreathSide--left {
-  left: 0;
+  left: -22px;
 }
 
+/* 右侧镜像，让两侧松针都朝画面内侧 */
 .home--xmas .wreathSide--right {
-  right: 0;
-}
-
-.home--xmas .wreathSideSeg {
-  position: absolute;
-  left: 0;
-  display: block;
-  width: 42px;
-  height: var(--wreathSegH);
-}
-
-.home--xmas .wreathSideBough {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: block;
-  width: var(--wreathSegH);
-  height: auto;
-  max-width: none;
-  filter: saturate(0.96) brightness(0.97) drop-shadow(0 4px 7px rgba(2, 12, 20, 0.5));
+  right: -22px;
+  transform: scaleX(-1);
 }
 
 /* 插在松枝后面的一组饰物，做出藏在枝叶里的层次 */
@@ -181,13 +170,13 @@
   width: 0;
 }
 
-/* 饰物挂在松枝带内侧，一半压在枝叶上 */
+/* 饰物挂在松枝带内侧，压在枝叶边上 */
 .home--xmas .garlandCol--left {
-  left: 40px;
+  left: 62px;
 }
 
 .home--xmas .garlandCol--right {
-  right: 40px;
+  right: 62px;
 }
 
 .home--xmas .garlandSlot {
@@ -353,7 +342,7 @@
 /* 外层负责定位，树底压一层雪堆把树干埋住，避免看着悬空 */
 .home--xmas .festiveTreeWrap {
   position: absolute;
-  right: 58px;
+  right: 82px;
   bottom: 34px;
   z-index: 3;
   display: block;
@@ -477,12 +466,13 @@
   filter: saturate(0.96) drop-shadow(0 3px 5px rgba(80, 0, 0, 0.5));
 }
 
-/* 分类卡片顶沿：雪檐压住图片上边，横向铺满整卡，顶部不设渐隐 */
+/* 分类卡片顶沿：雪檐压住图片上边，横向铺满整卡，高度随卡宽等比，雪团自然收尾不被切平 */
 .home--xmas .snowCap--card {
   left: 0;
   top: 0;
   width: 100%;
-  height: 56px;
+  height: auto;
+  aspect-ratio: 850 / 120;
   background-size: 100% 100%;
   background-position: 50% 0;
   filter: saturate(0.96) drop-shadow(0 7px 10px rgba(2, 14, 24, 0.5));
@@ -535,21 +525,20 @@
     inset: 50px 12px 12px;
   }
 
-  /* 窄屏：两侧松枝收细，只留左边一条；顶沿挂件隔一个显示 */
-  .home--xmas .festiveGarland {
-    --wreathSegH: 96px;
+  /* 窄屏：松枝带收窄但仍贴住图片边缘，左右两侧都包住 */
+  .home--xmas .wreathSide {
+    width: 46px;
+    top: -58px;
+    background-size: 46px auto, 46px auto, 46px auto;
+    background-position: 50% 0, 50% 63px, 50% 126px;
   }
 
-  .home--xmas .wreathSide {
-    width: 24px;
+  .home--xmas .wreathSide--left {
+    left: -12px;
   }
 
   .home--xmas .wreathSide--right {
-    display: none;
-  }
-
-  .home--xmas .wreathSideSeg {
-    width: 24px;
+    right: -12px;
   }
 
   .home--xmas .garlandCol {
@@ -557,11 +546,11 @@
   }
 
   .home--xmas .garlandCol--left {
-    left: 22px;
+    left: 32px;
   }
 
   .home--xmas .garlandCol--left .garlandSlot:nth-child(n + 6),
-  .home--xmas .garlandCol--right {
+  .home--xmas .garlandCol--right .garlandSlot:nth-child(n + 6) {
     display: none;
   }
 
@@ -622,15 +611,9 @@
     height: 26px;
   }
 
-  /* 窄屏卡片：按卡宽等比给高度（390/28 ≈ 素材 850/56），雪团不被压扁也不裁空 */
-  .home--xmas .snowCap--card {
-    top: 0;
-    height: 28px;
-    background-size: 100% 100%;
-  }
-
+  /* 窄屏卡片：高度随卡宽等比（见 aspect-ratio），只收薄顶部雪脊 */
   .home--xmas .snowCap--card::before {
-    height: 8px;
+    height: 10px;
   }
 
   /* 窄屏雪花等比缩小（scale 独立于 transform 动画，不会打断飘落） */
@@ -647,11 +630,13 @@
   }
 
   .home--xmas .wreathSide {
-    width: 18px;
+    width: 34px;
+    background-size: 34px auto, 34px auto, 34px auto;
+    background-position: 50% 0, 50% 47px, 50% 94px;
   }
 
   .home--xmas .garlandCol--left {
-    left: 17px;
+    left: 24px;
   }
 }
 
