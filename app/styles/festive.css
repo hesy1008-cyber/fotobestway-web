@@ -253,6 +253,16 @@
 
 /* ---------- 飘雪 ---------- */
 
+/* 全站飘雪层：由 app/[locale]/layout.tsx 在节日模式下渲染，覆盖所有页面 */
+.festiveGlobalSnow {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 首页首屏内的飘雪容器（历史保留，首页现在也走全站层） */
 .home--xmas .festiveSnow {
   position: absolute;
   inset: 0;
@@ -260,38 +270,21 @@
   pointer-events: none;
 }
 
-.home--xmas .festiveFlake {
+/* 雪花：六角星形，白色主体 + 极淡冷蓝描边
+   深色背景上呈纯白雪花，浅色背景上靠描边仍能看见，避免"白点看不见 / 方框叉号"两种毛病 */
+.festiveFlake {
   position: absolute;
   top: 0;
   display: block;
-  border-radius: 50%;
-  opacity: 0.75;
-  background: radial-gradient(circle, #fff 0 1.4px, rgba(255, 255, 255, 0) 2px);
+  opacity: 0.78;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cg stroke='%235f88b0' stroke-opacity='.5' stroke-width='3.4' stroke-linecap='round'%3E%3Cpath d='M12 2.6v18.8M3.9 7.3l16.2 9.4M3.9 16.7l16.2-9.4'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2.6v18.8M3.9 7.3l16.2 9.4M3.9 16.7l16.2-9.4'/%3E%3C/g%3E%3C/svg%3E");
   animation-name: festiveSnowFall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
-}
-
-.home--xmas .festiveFlake::before,
-.home--xmas .festiveFlake::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 100%;
-  height: 1.5px;
-  background: #fff;
-  border-radius: 1px;
-  box-shadow: 0 0 3px rgba(255, 255, 255, 0.85);
-}
-
-.home--xmas .festiveFlake::before {
-  transform: rotate(45deg);
-}
-
-.home--xmas .festiveFlake::after {
-  transform: rotate(-45deg);
 }
 
 @keyframes festiveSnowFall {
@@ -312,40 +305,40 @@
 }
 
 /* 每片雪花的横向位置 / 尺寸 / 节奏（负延迟让首屏就有雪在空中） */
-.home--xmas .festiveFlake:nth-child(1)  { left: 3%;  width: 9px;  height: 9px;  animation-delay: -2.0s; animation-duration: 13s; }
-.home--xmas .festiveFlake:nth-child(2)  { left: 12%; width: 7px;  height: 7px;  animation-delay: -7.4s; animation-duration: 16s; }
-.home--xmas .festiveFlake:nth-child(3)  { left: 21%; width: 11px; height: 11px; animation-delay: -4.1s; animation-duration: 15s; }
-.home--xmas .festiveFlake:nth-child(4)  { left: 30%; width: 6px;  height: 6px;  animation-delay: -9.1s; animation-duration: 12s; }
-.home--xmas .festiveFlake:nth-child(5)  { left: 38%; width: 10px; height: 10px; animation-delay: -5.6s; animation-duration: 17s; }
-.home--xmas .festiveFlake:nth-child(6)  { left: 47%; width: 8px;  height: 8px;  animation-delay: -1.8s; animation-duration: 14s; }
-.home--xmas .festiveFlake:nth-child(7)  { left: 55%; width: 12px; height: 12px; animation-delay: -11.2s; animation-duration: 18s; }
-.home--xmas .festiveFlake:nth-child(8)  { left: 63%; width: 7px;  height: 7px;  animation-delay: -3.0s; animation-duration: 11s; }
-.home--xmas .festiveFlake:nth-child(9)  { left: 71%; width: 9px;  height: 9px;  animation-delay: -6.4s; animation-duration: 15s; }
-.home--xmas .festiveFlake:nth-child(10) { left: 79%; width: 6px;  height: 6px;  animation-delay: -1.6s; animation-duration: 13s; }
-.home--xmas .festiveFlake:nth-child(11) { left: 87%; width: 11px; height: 11px; animation-delay: -12.0s; animation-duration: 16s; }
-.home--xmas .festiveFlake:nth-child(12) { left: 94%; width: 8px;  height: 8px;  animation-delay: -4.5s; animation-duration: 12s; }
-.home--xmas .festiveFlake:nth-child(13) { left: 7%;  width: 6px;  height: 6px;  animation-delay: -9.6s; animation-duration: 17s; }
-.home--xmas .festiveFlake:nth-child(14) { left: 27%; width: 8px;  height: 8px;  animation-delay: -13.2s; animation-duration: 14s; }
-.home--xmas .festiveFlake:nth-child(15) { left: 44%; width: 10px; height: 10px; animation-delay: -8.8s; animation-duration: 19s; }
-.home--xmas .festiveFlake:nth-child(16) { left: 59%; width: 7px;  height: 7px;  animation-delay: -14.4s; animation-duration: 13s; }
-.home--xmas .festiveFlake:nth-child(17) { left: 75%; width: 9px;  height: 9px;  animation-delay: -2.9s; animation-duration: 16s; }
-.home--xmas .festiveFlake:nth-child(18) { left: 91%; width: 10px; height: 10px; animation-delay: -10.6s; animation-duration: 15s; }
-.home--xmas .festiveFlake:nth-child(19) { left: 16%; width: 7px;  height: 7px;  animation-delay: -15.6s; animation-duration: 18s; }
-.home--xmas .festiveFlake:nth-child(20) { left: 33%; width: 9px;  height: 9px;  animation-delay: -7.2s;  animation-duration: 14s; }
-.home--xmas .festiveFlake:nth-child(21) { left: 51%; width: 6px;  height: 6px;  animation-delay: -16.8s; animation-duration: 12s; }
-.home--xmas .festiveFlake:nth-child(22) { left: 67%; width: 10px; height: 10px; animation-delay: -5.2s;  animation-duration: 17s; }
-.home--xmas .festiveFlake:nth-child(23) { left: 83%; width: 7px;  height: 7px;  animation-delay: -13.6s; animation-duration: 13s; }
-.home--xmas .festiveFlake:nth-child(24) { left: 9%;  width: 10px; height: 10px; animation-delay: -11.8s; animation-duration: 19s; }
-.home--xmas .festiveFlake:nth-child(25) { left: 41%; width: 7px;  height: 7px;  animation-delay: -18.2s; animation-duration: 15s; }
-.home--xmas .festiveFlake:nth-child(26) { left: 96%; width: 6px;  height: 6px;  animation-delay: -6.6s;  animation-duration: 14s; }
-.home--xmas .festiveFlake:nth-child(27) { left: 5%;  width: 8px;  height: 8px;  animation-delay: -3.4s;  animation-duration: 16s; }
-.home--xmas .festiveFlake:nth-child(28) { left: 23%; width: 11px; height: 11px; animation-delay: -12.6s; animation-duration: 18s; }
-.home--xmas .festiveFlake:nth-child(29) { left: 48%; width: 7px;  height: 7px;  animation-delay: -9.4s;  animation-duration: 13s; }
-.home--xmas .festiveFlake:nth-child(30) { left: 66%; width: 10px; height: 10px; animation-delay: -15.2s; animation-duration: 17s; }
-.home--xmas .festiveFlake:nth-child(31) { left: 81%; width: 6px;  height: 6px;  animation-delay: -7.8s;  animation-duration: 12s; }
-.home--xmas .festiveFlake:nth-child(32) { left: 93%; width: 12px; height: 12px; animation-delay: -17.4s; animation-duration: 19s; }
-.home--xmas .festiveFlake:nth-child(33) { left: 37%; width: 8px;  height: 8px;  animation-delay: -13.0s; animation-duration: 15s; }
-.home--xmas .festiveFlake:nth-child(34) { left: 58%; width: 9px;  height: 9px;  animation-delay: -5.9s;  animation-duration: 14s; }
+.festiveFlake:nth-child(1)  { left: 3%;  width: 9px;  height: 9px;  animation-delay: -2.0s; animation-duration: 13s; }
+.festiveFlake:nth-child(2)  { left: 12%; width: 7px;  height: 7px;  animation-delay: -7.4s; animation-duration: 16s; }
+.festiveFlake:nth-child(3)  { left: 21%; width: 11px; height: 11px; animation-delay: -4.1s; animation-duration: 15s; }
+.festiveFlake:nth-child(4)  { left: 30%; width: 6px;  height: 6px;  animation-delay: -9.1s; animation-duration: 12s; }
+.festiveFlake:nth-child(5)  { left: 38%; width: 10px; height: 10px; animation-delay: -5.6s; animation-duration: 17s; }
+.festiveFlake:nth-child(6)  { left: 47%; width: 8px;  height: 8px;  animation-delay: -1.8s; animation-duration: 14s; }
+.festiveFlake:nth-child(7)  { left: 55%; width: 12px; height: 12px; animation-delay: -11.2s; animation-duration: 18s; }
+.festiveFlake:nth-child(8)  { left: 63%; width: 7px;  height: 7px;  animation-delay: -3.0s; animation-duration: 11s; }
+.festiveFlake:nth-child(9)  { left: 71%; width: 9px;  height: 9px;  animation-delay: -6.4s; animation-duration: 15s; }
+.festiveFlake:nth-child(10) { left: 79%; width: 6px;  height: 6px;  animation-delay: -1.6s; animation-duration: 13s; }
+.festiveFlake:nth-child(11) { left: 87%; width: 11px; height: 11px; animation-delay: -12.0s; animation-duration: 16s; }
+.festiveFlake:nth-child(12) { left: 94%; width: 8px;  height: 8px;  animation-delay: -4.5s; animation-duration: 12s; }
+.festiveFlake:nth-child(13) { left: 7%;  width: 6px;  height: 6px;  animation-delay: -9.6s; animation-duration: 17s; }
+.festiveFlake:nth-child(14) { left: 27%; width: 8px;  height: 8px;  animation-delay: -13.2s; animation-duration: 14s; }
+.festiveFlake:nth-child(15) { left: 44%; width: 10px; height: 10px; animation-delay: -8.8s; animation-duration: 19s; }
+.festiveFlake:nth-child(16) { left: 59%; width: 7px;  height: 7px;  animation-delay: -14.4s; animation-duration: 13s; }
+.festiveFlake:nth-child(17) { left: 75%; width: 9px;  height: 9px;  animation-delay: -2.9s; animation-duration: 16s; }
+.festiveFlake:nth-child(18) { left: 91%; width: 10px; height: 10px; animation-delay: -10.6s; animation-duration: 15s; }
+.festiveFlake:nth-child(19) { left: 16%; width: 7px;  height: 7px;  animation-delay: -15.6s; animation-duration: 18s; }
+.festiveFlake:nth-child(20) { left: 33%; width: 9px;  height: 9px;  animation-delay: -7.2s;  animation-duration: 14s; }
+.festiveFlake:nth-child(21) { left: 51%; width: 6px;  height: 6px;  animation-delay: -16.8s; animation-duration: 12s; }
+.festiveFlake:nth-child(22) { left: 67%; width: 10px; height: 10px; animation-delay: -5.2s;  animation-duration: 17s; }
+.festiveFlake:nth-child(23) { left: 83%; width: 7px;  height: 7px;  animation-delay: -13.6s; animation-duration: 13s; }
+.festiveFlake:nth-child(24) { left: 9%;  width: 10px; height: 10px; animation-delay: -11.8s; animation-duration: 19s; }
+.festiveFlake:nth-child(25) { left: 41%; width: 7px;  height: 7px;  animation-delay: -18.2s; animation-duration: 15s; }
+.festiveFlake:nth-child(26) { left: 96%; width: 6px;  height: 6px;  animation-delay: -6.6s;  animation-duration: 14s; }
+.festiveFlake:nth-child(27) { left: 5%;  width: 8px;  height: 8px;  animation-delay: -3.4s;  animation-duration: 16s; }
+.festiveFlake:nth-child(28) { left: 23%; width: 11px; height: 11px; animation-delay: -12.6s; animation-duration: 18s; }
+.festiveFlake:nth-child(29) { left: 48%; width: 7px;  height: 7px;  animation-delay: -9.4s;  animation-duration: 13s; }
+.festiveFlake:nth-child(30) { left: 66%; width: 10px; height: 10px; animation-delay: -15.2s; animation-duration: 17s; }
+.festiveFlake:nth-child(31) { left: 81%; width: 6px;  height: 6px;  animation-delay: -7.8s;  animation-duration: 12s; }
+.festiveFlake:nth-child(32) { left: 93%; width: 12px; height: 12px; animation-delay: -17.4s; animation-duration: 19s; }
+.festiveFlake:nth-child(33) { left: 37%; width: 8px;  height: 8px;  animation-delay: -13.0s; animation-duration: 15s; }
+.festiveFlake:nth-child(34) { left: 58%; width: 9px;  height: 9px;  animation-delay: -5.9s;  animation-duration: 14s; }
 
 /* ---------- 角落圣诞树 ---------- */
 
@@ -643,7 +636,7 @@
   }
 
   /* 窄屏雪花等比缩小（scale 独立于 transform 动画，不会打断飘落） */
-  .home--xmas .festiveFlake {
+  .festiveFlake {
     scale: 0.62;
   }
 }
@@ -681,16 +674,16 @@
 
 /* 尊重系统「减少动态效果」设置：关闭飘雪动画，保留静态雪点 */
 @media (prefers-reduced-motion: reduce) {
-  .home--xmas .festiveFlake {
+  .festiveFlake {
     animation: none;
     opacity: 0.5;
   }
 
-  .home--xmas .festiveFlake:nth-child(odd) {
+  .festiveFlake:nth-child(odd) {
     top: 22%;
   }
 
-  .home--xmas .festiveFlake:nth-child(even) {
+  .festiveFlake:nth-child(even) {
     top: 58%;
   }
 }

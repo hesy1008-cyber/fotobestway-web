@@ -9,8 +9,6 @@ import FestiveGarland from "./FestiveGarland";
 import FestiveSnowTop from "./FestiveSnowTop";
 import SnowCap from "./SnowCap";
 
-const FLAKE_COUNT = 34;
-
 export default function FestiveDecor() {
   return (
     <div className="festiveDecor" aria-hidden="true">
@@ -31,12 +29,7 @@ export default function FestiveDecor() {
       {/* 压在积雪表面与雪沿周围的挂件 */}
       <FestiveSnowTop />
 
-      {/* 飘雪 */}
-      <div className="festiveSnow">
-        {Array.from({ length: FLAKE_COUNT }, (_, i) => (
-          <span key={i} className="festiveFlake" />
-        ))}
-      </div>
+      {/* 飘雪已上移到 app/[locale]/layout.tsx 的 FestiveGlobalSnow，全站统一（含首页） */}
 
       {/* 角落圣诞树（内联 SVG） */}
       <FestiveTree />
