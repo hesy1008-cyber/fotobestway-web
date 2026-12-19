@@ -507,19 +507,19 @@
     inset: 50px 12px 12px;
   }
 
-  .home--xmas .garlandRow--top .garlandSlot:nth-child(n + 5),
-  .home--xmas .garlandCol--left .garlandSlot:nth-child(n + 3),
+  /* 窄屏：顶沿挂件密排保留（尺寸收小），左列只留前 4 个，右列与松枝隐藏 */
+  .home--xmas .garlandCol--left .garlandSlot:nth-child(n + 5),
   .home--xmas .garlandCol--right,
   .home--xmas .garlandPine {
     display: none;
   }
 
   .home--xmas .garlandPic {
-    width: 26px !important;
+    width: 18px !important;
   }
 
   .home--xmas .garlandThread {
-    height: 7px !important;
+    height: 5px !important;
   }
 
   .home--xmas .festiveFrame {
