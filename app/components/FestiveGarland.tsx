@@ -1,8 +1,8 @@
 /**
- * 圣诞花环框饰：金框四周的松枝花环串 + 挂在上面的饰物
+ * 圣诞花环框饰：两侧竖向松枝花环 + 从顶沿积雪里垂出来的小挂件
  *
- * 顶部是一条由松枝段交错叠出来的连续花环，把挂绳整条遮住，
- * 彩球 / 雪花 / 铃铛 / 糖果 / 星星 / 礼盒 / 圣诞袜 / 冬青 / 缎带蝴蝶结密插在松枝之间。
+ * 顶沿不再铺整条松枝，只保留一排从雪里钻出来的小饰物；
+ * 松枝带改到 banner 左右两边，竖直叠排，饰物挂在松枝带内侧。
  * 全部素材为透明底插画位图，pointer-events: none。
  */
 
@@ -24,69 +24,52 @@ const PICS: Record<string, Pic> = {
   bow: { src: "garland-bow", w: 256, h: 265 },
 };
 
-/** 顶部松枝段：左右交替、镜像、上下微错，叠成一条不断开的松枝花环 */
-const BOUGHS: { pic: "wreath-a" | "wreath-b"; left: number; dy: number; flip: boolean; rot: number }[] = [
-  { pic: "wreath-a", left: -3, dy: 3, flip: false, rot: -2 },
-  { pic: "wreath-b", left: 2.8, dy: -2, flip: true, rot: 1.5 },
-  { pic: "wreath-a", left: 8.6, dy: 2, flip: true, rot: -1 },
-  { pic: "wreath-b", left: 14.4, dy: -1, flip: false, rot: 2 },
-  { pic: "wreath-a", left: 20.2, dy: 3, flip: false, rot: -1.5 },
-  { pic: "wreath-b", left: 26, dy: -2, flip: true, rot: 1 },
-  { pic: "wreath-a", left: 31.8, dy: 2, flip: true, rot: -2 },
-  { pic: "wreath-b", left: 37.6, dy: -1, flip: false, rot: 1.5 },
-  { pic: "wreath-a", left: 43.4, dy: 3, flip: false, rot: -1 },
-  { pic: "wreath-b", left: 49.2, dy: -2, flip: true, rot: 2 },
-  { pic: "wreath-a", left: 55, dy: 2, flip: true, rot: -1.5 },
-  { pic: "wreath-b", left: 60.8, dy: -1, flip: false, rot: 1 },
-  { pic: "wreath-a", left: 66.6, dy: 3, flip: false, rot: -2 },
-  { pic: "wreath-b", left: 72.4, dy: -2, flip: true, rot: 1.5 },
-  { pic: "wreath-a", left: 78.2, dy: 2, flip: true, rot: -1 },
-  { pic: "wreath-b", left: 84, dy: -1, flip: false, rot: 2 },
-  { pic: "wreath-a", left: 89.8, dy: 3, flip: false, rot: -1.5 },
-  { pic: "wreath-b", left: 95.6, dy: -2, flip: true, rot: 1 },
-  { pic: "wreath-a", left: 101.4, dy: 2, flip: true, rot: -2 },
-];
+/** 两侧竖排松枝段：每段横枝旋转 90° 后沿竖直方向叠放，6 段互相压叠成一整条 */
+const SIDE_SEGS = [0, 1, 2, 3, 4, 5] as const;
 
-/** 松枝间密插的小饰物（部分压住枝条、部分垂到松枝下缘） */
+/** 从雪里垂出来的小饰物（顶沿一整排，尺寸与露出量错落） */
 const SMALL_KEYS = [
   "candy", "ball", "snow", "bell", "holly", "ball", "candy", "star", "bell", "snow",
   "holly", "ball", "candy", "star", "bell", "holly", "ball", "snow", "candy", "star",
   "bell", "holly", "ball", "candy", "snow", "star", "bell", "holly", "ball", "candy",
 ] as const;
-const SMALL_SIZE = [20, 26, 18, 28, 22, 24, 20, 30, 22, 18, 26, 20, 28, 22, 24, 18, 26, 20, 30, 22, 18, 26, 20, 24, 28, 20, 26, 22, 24, 20];
-const SMALL_THREAD = [4, 2, 8, 0, 6, 2, 10, 0, 4, 8, 2, 6, 0, 4, 8, 2, 6, 0, 4, 8, 2, 6, 0, 4, 8, 2, 6, 0, 4, 2];
-const SMALL_DY = [10, 2, 14, 0, 8, 4, 16, 0, 12, 6, 2, 10, 0, 8, 14, 2, 6, 0, 10, 16, 2, 8, 0, 4, 12, 2, 8, 0, 6, 4];
+const SMALL_SIZE = [22, 28, 20, 30, 24, 26, 22, 32, 24, 20, 28, 22, 30, 24, 26, 20, 28, 22, 32, 24, 20, 28, 22, 26, 30, 22, 28, 24, 26, 22];
+const SMALL_THREAD = [0, 2, 0, 1, 0, 3, 0, 2, 0, 1, 0, 2, 0, 3, 0, 1, 0, 2, 0, 3, 0, 1, 0, 2, 0, 3, 0, 1, 0, 2];
+const SMALL_DY = [0, 4, 0, 2, 8, 0, 4, 0, 10, 2, 0, 6, 0, 2, 8, 0, 4, 0, 6, 12, 0, 4, 0, 2, 8, 0, 6, 2, 10, 0];
 
 /** 右侧空档里垂下来的大件（避开 hero 标题区） */
 const HANG: { key: keyof typeof PICS; left: number; size: number; thread: number }[] = [
-  { key: "cane", left: 62, size: 38, thread: 22 },
-  { key: "sock", left: 68, size: 36, thread: 18 },
-  { key: "gift", left: 74, size: 34, thread: 26 },
-  { key: "bell", left: 80, size: 32, thread: 20 },
-  { key: "bow", left: 86, size: 40, thread: 16 },
-  { key: "ball", left: 92, size: 30, thread: 24 },
-  { key: "holly", left: 96, size: 28, thread: 18 },
+  { key: "cane", left: 62, size: 34, thread: 8 },
+  { key: "sock", left: 68, size: 32, thread: 5 },
+  { key: "gift", left: 74, size: 30, thread: 12 },
+  { key: "bell", left: 80, size: 28, thread: 6 },
+  { key: "bow", left: 86, size: 34, thread: 4 },
+  { key: "ball", left: 92, size: 28, thread: 10 },
+  { key: "holly", left: 96, size: 26, thread: 5 },
 ];
 
-/** 左侧立柱：挂在金红缎带内侧 */
+/** 左侧松枝带上的挂件 */
 const LEFT: { key: keyof typeof PICS; top: number; size: number; thread: number }[] = [
-  { key: "bell", top: 70, size: 32, thread: 8 },
-  { key: "holly", top: 132, size: 26, thread: 12 },
-  { key: "ball", top: 194, size: 28, thread: 10 },
-  { key: "star", top: 256, size: 30, thread: 6 },
-  { key: "sock", top: 318, size: 38, thread: 14 },
-  { key: "snow", top: 380, size: 24, thread: 8 },
-  { key: "candy", top: 438, size: 34, thread: 12 },
-  { key: "ball", top: 496, size: 26, thread: 6 },
+  { key: "bell", top: 26, size: 30, thread: 4 },
+  { key: "holly", top: 88, size: 26, thread: 6 },
+  { key: "ball", top: 148, size: 28, thread: 4 },
+  { key: "star", top: 208, size: 30, thread: 4 },
+  { key: "sock", top: 268, size: 34, thread: 5 },
+  { key: "snow", top: 330, size: 24, thread: 4 },
+  { key: "candy", top: 388, size: 32, thread: 5 },
+  { key: "ball", top: 446, size: 26, thread: 4 },
+  { key: "gift", top: 504, size: 28, thread: 5 },
 ];
 
-/** 右侧立柱：避开右下角圣诞树 */
+/** 右侧松枝带上的挂件（避开右下角圣诞树） */
 const RIGHT: { key: keyof typeof PICS; top: number; size: number; thread: number }[] = [
-  { key: "gift", top: 74, size: 34, thread: 9 },
-  { key: "ball", top: 136, size: 26, thread: 12 },
-  { key: "snow", top: 198, size: 30, thread: 6 },
-  { key: "candy", top: 258, size: 32, thread: 14 },
-  { key: "star", top: 318, size: 26, thread: 8 },
+  { key: "gift", top: 30, size: 30, thread: 4 },
+  { key: "ball", top: 90, size: 26, thread: 6 },
+  { key: "snow", top: 150, size: 28, thread: 4 },
+  { key: "candy", top: 210, size: 30, thread: 5 },
+  { key: "star", top: 270, size: 26, thread: 4 },
+  { key: "holly", top: 330, size: 24, thread: 6 },
+  { key: "bell", top: 390, size: 28, thread: 4 },
 ];
 
 function Item({
@@ -121,28 +104,49 @@ function Item({
 export default function FestiveGarland() {
   return (
     <div className="festiveGarland" aria-hidden="true">
-      <div className="garlandRow garlandRow--top">
-        {/* 松枝花环底色：交错叠放，整条挂绳都被枝叶盖住 */}
-        <div className="wreathBoughs">
-          {BOUGHS.map((b, i) => (
+      {/* 两侧竖直松枝带 */}
+      <div className="wreathSide wreathSide--left">
+        {SIDE_SEGS.map((i) => (
+          <span
+            key={`sl${i}`}
+            className="wreathSideSeg"
+            style={{ top: `calc((100% - var(--wreathSegH)) * ${i / (SIDE_SEGS.length - 1)})` }}
+          >
             <Image
-              key={`b${i}`}
-              className="wreathBough"
-              src={`/festive/${b.pic}.webp`}
+              className="wreathSideBough"
+              src={`/festive/wreath-${i % 2 ? "a" : "b"}.webp`}
               alt=""
               width={760}
-              height={b.pic === "wreath-a" ? 198 : 211}
-              style={{
-                left: `${b.left}%`,
-                top: b.dy,
-                transform: `${b.flip ? "scaleX(-1) " : ""}rotate(${b.rot}deg)`,
-              }}
+              height={i % 2 ? 198 : 211}
+              style={{ transform: `translate(-50%, -50%) rotate(${i % 2 ? -90 : 90}deg)` }}
               unoptimized
             />
-          ))}
-        </div>
+          </span>
+        ))}
+      </div>
 
-        {/* 密插在松枝之间的饰物 */}
+      <div className="wreathSide wreathSide--right">
+        {SIDE_SEGS.map((i) => (
+          <span
+            key={`sr${i}`}
+            className="wreathSideSeg"
+            style={{ top: `calc((100% - var(--wreathSegH)) * ${i / (SIDE_SEGS.length - 1)})` }}
+          >
+            <Image
+              className="wreathSideBough"
+              src={`/festive/wreath-${i % 2 ? "b" : "a"}.webp`}
+              alt=""
+              width={760}
+              height={i % 2 ? 211 : 198}
+              style={{ transform: `translate(-50%, -50%) rotate(${i % 2 ? 90 : -90}deg)` }}
+              unoptimized
+            />
+          </span>
+        ))}
+      </div>
+
+      {/* 顶沿：只留从积雪里垂出来的小饰物，不再铺松枝 */}
+      <div className="garlandRow garlandRow--top">
         <div className="garlandTier garlandTier--small">
           {SMALL_KEYS.map((k, i) => (
             <span
@@ -160,10 +164,9 @@ export default function FestiveGarland() {
           ))}
         </div>
 
-        {/* 右侧空档垂下来的大件 */}
         <div className="garlandTier garlandTier--hang">
           {HANG.map((it, i) => (
-            <span key={`h${i}`} className="garlandSlot" style={{ left: `${it.left}%`, top: 8 }}>
+            <span key={`h${i}`} className="garlandSlot" style={{ left: `${it.left}%`, top: 0 }}>
               <Item pic={PICS[it.key]} size={it.size} thread={it.thread} delay={0.6 + i * 0.4} />
             </span>
           ))}
@@ -185,18 +188,6 @@ export default function FestiveGarland() {
           </span>
         ))}
       </div>
-
-      {/* 左下角的松枝铃铛，给金框收个尾 */}
-      <span className="garlandPine">
-        <Image
-          src="/festive/garland-pine.webp"
-          alt=""
-          width={256}
-          height={243}
-          style={{ width: 84, height: "auto" }}
-          unoptimized
-        />
-      </span>
     </div>
   );
 }
