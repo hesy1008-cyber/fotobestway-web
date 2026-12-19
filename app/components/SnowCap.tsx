@@ -12,7 +12,8 @@
 type Variant = "button" | "card" | "ribbon";
 
 const BANDS: Record<Variant, string[]> = {
-  button: ["/festive/snow-btn.webp", "/festive/snow-btn-b.webp", "/festive/snow-btn-c.webp"],
+  // 按钮只留一张：多张素材的左右边界不一样，轮换会让每张轮播图的雪左右错位
+  button: ["/festive/snow-btn-fix.webp"],
   card: ["/festive/snow-card.webp", "/festive/snow-card-b.webp", "/festive/snow-card-c.webp"],
   ribbon: ["/festive/snow-ledge-b.webp"],
 };

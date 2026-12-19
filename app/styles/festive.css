@@ -471,7 +471,7 @@
   z-index: 3;
   display: block;
   pointer-events: none;
-  background-image: url("/festive/snow-btn.webp");
+  background-image: url("/festive/snow-btn-fix.webp");
   background-repeat: no-repeat;
   background-position: 50% 0;
   /* 等比缩放到元素高度 + 横向裁切：素材比容器宽，永不被拉长 */
@@ -479,14 +479,15 @@
   filter: drop-shadow(0 4px 5px rgba(3, 18, 30, 0.4));
 }
 
-/* 按钮顶沿：左右各溢出 5px、顶边贴齐，下缘雪团垂坠（路径素材随宽度等比铺满） */
+/* 按钮顶沿：素材按按钮宽高比整段裁好（389:56 ≈ 236:34），整段铺满、左右顶全是雪 */
 .home--xmas .snowCap--button {
-  left: -5px;
+  left: -2px;
   top: 0;
-  width: calc(100% + 10px);
+  width: calc(100% + 4px);
   height: 34px;
   background-size: 100% 100%;
-  filter: drop-shadow(0 3px 5px rgba(80, 0, 0, 0.5));
+  background-position: 50% 0;
+  filter: saturate(0.96) drop-shadow(0 3px 5px rgba(80, 0, 0, 0.5));
 }
 
 /* 分类卡片顶沿：雪檐压住图片上边，圆雪团垂到图上 */
@@ -602,9 +603,9 @@
 
   /* 窄屏按钮积雪：等比缩放，只略收高度 */
   .home--xmas .snowCap--button {
-    left: -4px;
+    left: -2px;
     top: 0;
-    width: calc(100% + 8px);
+    width: calc(100% + 4px);
     height: 26px;
   }
 
