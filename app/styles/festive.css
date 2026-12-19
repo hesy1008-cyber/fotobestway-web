@@ -490,15 +490,28 @@
   filter: saturate(0.96) drop-shadow(0 3px 5px rgba(80, 0, 0, 0.5));
 }
 
-/* 分类卡片顶沿：雪檐压住图片上边，圆雪团垂到图上 */
+/* 分类卡片顶沿：雪檐压住图片上边，横向铺满整卡，顶部不设渐隐 */
 .home--xmas .snowCap--card {
   left: 0;
   top: 0;
   width: 100%;
   height: 56px;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 8%);
-  filter: brightness(1.1) drop-shadow(0 7px 10px rgba(2, 14, 24, 0.5));
+  background-size: 100% 100%;
+  background-position: 50% 0;
+  filter: saturate(0.96) drop-shadow(0 7px 10px rgba(2, 14, 24, 0.5));
+}
+
+/* 雪团之间的凹口会露出卡片图片顶边，用一条实心雪脊封住顶部（厚度盖住素材上沿的缝隙带） */
+.home--xmas .snowCap--card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 70%, #f1f7fd 100%);
+  box-shadow: 0 2px 3px rgba(184, 206, 226, 0.6);
+  border-radius: 0;
 }
 
 /* 横幅下沿：厚雪压在条底，圆雪团垂到画面里 */
@@ -609,10 +622,15 @@
     height: 26px;
   }
 
-  /* 窄屏卡片：等比缩到卡高，雪团不会被压扁 */
+  /* 窄屏卡片：按卡宽等比给高度（390/28 ≈ 素材 850/56），雪团不被压扁也不裁空 */
   .home--xmas .snowCap--card {
     top: 0;
-    height: 38px;
+    height: 28px;
+    background-size: 100% 100%;
+  }
+
+  .home--xmas .snowCap--card::before {
+    height: 8px;
   }
 
   /* 窄屏横幅：等比缩放横向取景，避免 390 宽把 1440 素材压扁 */
