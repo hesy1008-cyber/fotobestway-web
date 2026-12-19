@@ -62,49 +62,8 @@
   overflow: hidden;
 }
 
-/* ---------- 顶部问候条 ---------- */
-
-.home--xmas .festiveRibbon {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 60px;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  /* 上沿留给积雪，文字整体下移，雪团垂到条外画面里 */
-  padding: 16px 20px 0;
-  box-sizing: border-box;
-  background: linear-gradient(90deg, #06231b 0%, #104a35 50%, #06231b 100%);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.7);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-  color: var(--xmas-gold-light);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 2.4px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  /* 雪檐要垂到条外，不能裁切 */
-  overflow: visible;
-}
-
-.home--xmas .festiveRibbonStar {
-  flex: 0 0 auto;
-  width: 7px;
-  height: 7px;
-  background: var(--xmas-gold);
-  transform: rotate(45deg);
-  box-shadow: 0 0 8px rgba(212, 175, 55, 0.75);
-}
-
-.home--xmas .festiveRibbonShort {
-  display: none;
-}
-
-/* 问候条下沿积雪由 <SnowCap variant="ribbon" /> 渲染 */
+/* ---------- 首屏顶沿积雪 ---------- */
+/* 问候条已去掉，雪直接压在主视觉图顶部；上缘做透明渐隐，不做硬白边 */
 
 /* 按钮文字下移，避开压在顶部的积雪 */
 .home--xmas .heroContent button .heroBtnLabel {
@@ -118,7 +77,7 @@
 
 .home--xmas .festiveFrame {
   position: absolute;
-  top: 60px;
+  top: 82px;
   left: 22px;
   right: 22px;
   bottom: 22px;
@@ -149,7 +108,7 @@
 
 .home--xmas .festiveGarland {
   position: absolute;
-  inset: 60px 22px 22px;
+  inset: 82px 22px 22px;
   z-index: 3;
   pointer-events: none;
 }
@@ -514,19 +473,15 @@
   border-radius: 0;
 }
 
-/* 横幅下沿：厚雪压在条底，圆雪团垂到画面里 */
+/* 首屏顶沿：厚雪直接从画面顶端压下来（上沿被导航条压住），雪团自然垂落 */
 .home--xmas .snowCap--ribbon {
   left: 0;
-  top: 47px;
+  top: 0;
   width: 100%;
-  height: 46px;
+  height: 72px;
   z-index: 4;
-  /* 横幅容器极扁，用同比例素材铺满（变形 ~1%） */
   background-size: 100% 100%;
-  /* 雪顶平滑融入绿色条 */
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
-  filter: brightness(1.08) saturate(0.97) drop-shadow(0 6px 9px rgba(0, 0, 0, 0.45));
+  filter: brightness(1.06) saturate(0.97) drop-shadow(0 6px 9px rgba(0, 0, 0, 0.4));
 }
 
 /* ---------- 响应式 ---------- */
@@ -544,17 +499,6 @@
 @media (max-width: 900px) {
   .home--xmas .festiveTreeWrap {
     display: none;
-  }
-}
-
-/* 问候条：窄屏换成短文案，避免截断 */
-@media (max-width: 900px) {
-  .home--xmas .festiveRibbonFull {
-    display: none;
-  }
-
-  .home--xmas .festiveRibbonShort {
-    display: inline;
   }
 }
 
@@ -578,14 +522,6 @@
     height: 7px !important;
   }
 
-  .home--xmas .festiveRibbon {
-    height: 38px;
-    gap: 10px;
-    padding: 7px 14px 0;
-    font-size: 11px;
-    letter-spacing: 1.6px;
-  }
-
   .home--xmas .festiveFrame {
     top: 50px;
     left: 12px;
@@ -605,9 +541,12 @@
     height: 48px;
   }
 
+  /* 窄屏顶沿积雪：等比缩放横向取景，避免 390 宽把 1572 素材压扁 */
   .home--xmas .snowCap--ribbon {
-    top: 29px;
-    height: 34px;
+    top: -4px;
+    height: 44px;
+    background-size: auto 100%;
+    background-position: 50% 0;
   }
 
   .home--xmas .heroIndicators {
@@ -631,12 +570,6 @@
 
   .home--xmas .snowCap--card::before {
     height: 8px;
-  }
-
-  /* 窄屏横幅：等比缩放横向取景，避免 390 宽把 1440 素材压扁 */
-  .home--xmas .snowCap--ribbon {
-    background-size: auto 100%;
-    background-position: 50% 0;
   }
 
   /* 窄屏雪花等比缩小（scale 独立于 transform 动画，不会打断飘落） */

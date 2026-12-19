@@ -215,7 +215,7 @@ export default function HeroCarousel({
       </div>
 
       {/* 圣诞装饰层（纯 CSS，不拦截点击） */}
-      {festive && <FestiveDecor locale={locale} />}
+      {festive && <FestiveDecor />}
     </section>
   );
 }
